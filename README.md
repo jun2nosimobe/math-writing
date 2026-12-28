@@ -19,7 +19,7 @@ AI に日本語の数学の文書 (LaTeX) を書かせるときの指示書と, 
 スキルのフォルダに clone します.
 
 ```
-git clone <このリポジトリの URL> ~/.claude/skills/math-writing
+git clone https://github.com/jun2nosimobe/math-writing.git ~/.claude/skills/math-writing
 ```
 
 あとは「〜についてノートを書いて」のように頼むと, スキルが使われます. `/math-writing` で明示的に呼ぶこともできます. 更新は `git pull` です.
@@ -64,3 +64,7 @@ python mathlint/mathlint.py 主ファイル.tex
 - **想定読者**: 既定は本体の「前提パラメータ」にあります. 自分の `CLAUDE.md` に「数学の文書の想定読者: 〜」と書けば, そちらが使われます.
 - **記法**: `tex/mathnotation.sty` だけを直します. mathlint はこのファイルを読むので, 検査も一緒に変わります. 書式はファイルの冒頭にあります.
 - **訳語**: `math-writing-revise.md` の 1.2 の表にあります. 脈体, カルテシアン, 冪等などは好みの分かれる選択なので, 必要なら変えてください. nerve, conservative, cartesian は `mathlint/mathlint.py` も見ているので, 変えるときは両方を直します.
+
+## ライセンス
+
+[0BSD](LICENSE) です. 断りなく自由に使い, 変え, 配ってかまいません.
