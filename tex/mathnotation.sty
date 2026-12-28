@@ -1,0 +1,203 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathnotation}[2026/12/28 standard notation for math notes]
+\RequirePackage{amsmath,amssymb}
+
+% 数学ノートの標準記法. マクロの定義と記法の一覧を兼ねる.
+%
+% 使い方: 他のパッケージをすべて読み込んだ後に \usepackage{mathnotation} と書く.
+%   ここにある対象には, ここの記法を使う. ここにない記号だけを文書のプリアンブルで定義する.
+%   対象を増やすときや記法を変えるときは, このファイルを直す.
+%
+% コメントの書き方 (mathlint/notation.py が読む):
+%   \newcommand{\rk}{\operatorname{rk}} % 意味 || 直す: 使わない形 ; 使わない形
+%   %- \varphi % 意味 || 直す: 使わない形          (マクロを作らない記法の行)
+%   「直す:」 はいつでも誤りの形で, mathlint は要修正とする.
+%   「避ける:」 は別の意味なら正しい形で, mathlint は確認とする.
+%   使わない形は展開後の形で書き, 「 ; 」で区切る. □ は一つの記号か {...} に合う.
+%   \mathrm, \operatorname, \text の違いは区別しない. 別の字体 (\mathsf{Mod} など) は書かなくても検出する.
+%   「字体の略記」より下のマクロは記法ではなく, 入力の省略である.
+
+% ---------------------------------------------------------------- 文字と基本の記号
+%- \varphi % ギリシャ文字のファイ || 直す: \phi
+%- \varepsilon % ギリシャ文字のイプシロン || 直す: \epsilon
+%- \emptyset % 空集合 || 直す: \varnothing
+%- i % 虚数単位. e^{2\pi i t} のように書く || 避ける: \sqrt{-1} ; \mathrm{i}
+%- dx % 微分の d. 斜体で書く || 避ける: \mathrm{d}
+\newcommand{\N}{\mathbb{N}} % 自然数
+\newcommand{\Z}{\mathbb{Z}} % 整数
+\newcommand{\Q}{\mathbb{Q}} % 有理数
+\newcommand{\R}{\mathbb{R}} % 実数
+\newcommand{\C}{\mathbb{C}} % 複素数
+\newcommand{\F}{\mathbb{F}} % 有限体. \F_q
+\newcommand{\abs}[1]{\lvert #1\rvert} % 絶対値
+\newcommand{\norm}[1]{\lVert #1\rVert} % ノルム
+\newcommand{\ip}[2]{\langle #1,#2\rangle} % 内積, ペアリング
+\newcommand{\one}{\mathbf{1}} % 指示関数 \one_A, 単位対象
+\renewcommand{\Re}{\operatorname{Re}} % 実部
+\renewcommand{\Im}{\operatorname{Im}} % 虚部. 像は \im
+
+% ---------------------------------------------------------------- 線形代数
+\DeclareMathOperator{\id}{id} % 恒等写像, 恒等関手 || 直す: \mathrm{Id}
+\DeclareMathOperator{\im}{im} % 像 || 避ける: \mathrm{Im}
+\DeclareMathOperator{\coker}{coker} % 余核 || 直す: \mathrm{Coker}
+\DeclareMathOperator{\rk}{rk} % 階数 (加群, 束, 行列, Lie 群) || 直す: \mathrm{rank}
+\DeclareMathOperator{\tr}{tr} % 有限次元の跡. 束のファイバーごとの跡も含む
+\DeclareMathOperator{\Tr}{Tr} % 無限次元空間の作用素のトレース, 体の拡大のトレース
+\DeclareMathOperator{\Str}{Str} % 超跡 (有限次元, 作用素とも) || 直す: \mathrm{str}
+\DeclareMathOperator{\diag}{diag} % 対角行列
+\DeclareMathOperator{\sgn}{sgn} % 符号. 多様体の符号数は \operatorname{sign}(M) || 避ける: \mathrm{sign}
+\DeclareMathOperator{\Hom}{Hom} % 射の集合
+\DeclareMathOperator{\End}{End} % 自己準同型
+\DeclareMathOperator{\Aut}{Aut} % 自己同型
+\DeclareMathOperator{\Sym}{Sym} % 対称代数 \Sym^k V. 多項式の環とみるときは S(V)
+%- \Lambda^kV % 外積代数 || 避ける: \bigwedge^ ; \wedge^
+%- V^* % ベクトル空間と束の双対. 加群, 層, スペクトラムなどモノイダル圏の双対は E^\vee
+%- A^{\mathsf T} % 転置
+
+% ---------------------------------------------------------------- 圏
+%- \lim % 極限 || 直す: \varprojlim ; \projlim
+\DeclareMathOperator*{\colim}{colim} % 余極限 || 直す: \varinjlim ; \injlim
+\newcommand{\op}{\mathrm{op}} % 反対圏 \cC^\op
+\DeclareMathOperator{\Fun}{Fun} % 関手の圏
+\DeclareMathOperator{\Map}{Map} % 写像空間 || 直す: \mathrm{Maps}
+\DeclareMathOperator{\map}{map} % 写像スペクトラム
+\newcommand{\Set}{\mathrm{Set}} % 集合の圏
+\newcommand{\Ab}{\mathrm{Ab}} % アーベル群の圏
+\newcommand{\Vect}{\mathrm{Vect}} % ベクトル空間の圏, ベクトル束の圏
+\newcommand{\Mod}{\mathrm{Mod}} % 加群の圏 \Mod_R
+\newcommand{\Cat}{\mathrm{Cat}_\infty} % ∞ 圏の ∞ 圏
+\newcommand{\CAlg}{\mathrm{CAlg}} % E_∞ 環, 可換代数
+\newcommand{\Spc}{\mathcal{S}} % 空間の ∞ 圏. 代数幾何のノートでは \Ani を使う
+\newcommand{\Ani}{\mathrm{Ani}} % アニマの ∞ 圏. 代数幾何のノートだけで使う
+\newcommand{\Sp}{\mathrm{Sp}} % スペクトラムの ∞ 圏
+\DeclareMathOperator{\fib}{fib} % ファイバー
+\DeclareMathOperator{\cofib}{cofib} % 余ファイバー
+%- \cong % 同型. ∞ 圏の対象の同値と圏同値は \simeq
+
+% ---------------------------------------------------------------- 層と導来関手
+\newcommand{\Shv}{\mathrm{Shv}} % 層の圏 || 避ける: \mathrm{Sh}
+\newcommand{\PSh}{\mathrm{PSh}} % 前層の圏
+\newcommand{\QCoh}{\mathrm{QCoh}} % 準連接層の圏
+\newcommand{\Perf}{\mathrm{Perf}} % 完全複体の圏
+%- D(A) % 導来圏. D^b(A), D_{\mathrm{qc}}(X) || 避ける: \mathrm{D}( ; \mathrm{D}^□(
+%- Rf_* % 右導来関手. R は斜体 || 避ける: \mathbf{R} ; \mathrm{R}f ; \mathrm{R}\Gamma
+\newcommand{\RG}{R\Gamma} % 導来大域切断
+\newcommand{\RHom}{R\operatorname{Hom}} % 導来 Hom || 避ける: \mathrm{RHom}
+\newcommand{\cHom}{\mathcal{H}\!om} % 層の Hom
+\newcommand{\Lotimes}{\otimes^{L}} % 導来テンソル積. \Lotimes_A || 直す: \otimes^\mathbf{L} ; \otimes^\mathrm{L} ; \otimes^\mathbb{L} ; \otimes_□^\mathbf{L} ; \otimes_□^\mathrm{L} ; \otimes_□^\mathbb{L}
+\DeclareMathOperator{\Ext}{Ext} % Ext
+\DeclareMathOperator{\Tor}{Tor} % Tor
+\DeclareMathOperator{\supp}{supp} % 台 || 避ける: \mathrm{Supp}
+\DeclareMathOperator{\gr}{gr} % 次数商. Grassmann 多様体は \mathrm{Gr}
+\DeclareMathOperator{\Spec}{Spec} % 素スペクトル. 作用素のスペクトルは \operatorname{sp}
+%- H^*(X;A) % 位相空間の係数は「;」, 層係数のコホモロジーは H^*(X,\mathcal{F}) と「,」で書く
+
+% ---------------------------------------------------------------- 位相幾何
+\newcommand{\pt}{\mathrm{pt}} % 一点
+\newcommand{\Sph}{\mathbb{S}} % 球面スペクトラム
+\newcommand{\KU}{\mathrm{KU}} % 複素 K 理論スペクトラム
+\newcommand{\ku}{\mathrm{ku}} % 連結な複素 K 理論スペクトラム
+\newcommand{\KO}{\mathrm{KO}} % 実 K 理論スペクトラム
+\newcommand{\ko}{\mathrm{ko}} % 連結な実 K 理論スペクトラム
+\DeclareMathOperator{\ch}{ch} % Chern 指標
+\DeclareMathOperator{\Td}{Td} % Todd 類 || 直す: \mathrm{td} ; \mathrm{Todd}
+\newcommand{\Ahat}{\hat{A}} % Â 種数. \Ahat(M) || 避ける: \widehat{A}(
+%- BG % 分類空間. 主束は EG\to BG || 避ける: \mathrm{B}G ; \mathbf{B}G
+
+% ---------------------------------------------------------------- 微分幾何
+%- \Omega^k(M) % 微分形式. ベクトル束 E に値をもつものは \Omega^k(M,E) || 避ける: \mathcal{A}^□( ; \mathcal{A}(M)
+%- \Gamma(M,E) % 滑らかな切断 || 避ける: C^\infty(M,E) ; C^\infty(M,\mathcal{E})
+\newcommand{\Lder}[1]{\mathcal{L}_{#1}} % Lie 微分. \Lder{X} || 避ける: L_X ; L_Y ; \mathfrak{L}_X
+%- \iota_X % ベクトル場による縮約 || 避ける: i_X ; i_Y ; \mathbin{\lrcorner}
+\DeclareMathOperator{\Cl}{Cl} % クリフォード代数. \Cl(V) || 避ける: C(V) ; C(M) ; C(TM) ; C(T^*M) ; C(T^\ast M)
+%- \hat\otimes % 次数付きテンソル積. 完備テンソル積は \widehat\otimes とし, 初出で断る
+\DeclareMathOperator{\ind}{ind} % 作用素の指数. 誘導表現は \Ind || 直す: \mathrm{index} ; \mathrm{Index}
+\DeclareMathOperator{\vol}{vol} % 体積, 体積形式
+\DeclareMathOperator{\grad}{grad} % 勾配
+\DeclareMathOperator{\divg}{div} % 発散
+\newcommand{\scal}{\mathrm{scal}} % スカラー曲率
+\newcommand{\Ric}{\mathrm{Ric}} % Ricci 曲率
+%- F^E % 束 E の接続の曲率. Riemann 曲率は R
+
+% ---------------------------------------------------------------- Lie 群と Lie 環
+\newcommand{\GL}{\mathrm{GL}} % 一般線形群 || 直す: GL
+\newcommand{\SL}{\mathrm{SL}} % 特殊線形群 || 直す: SL
+\newcommand{\SO}{\mathrm{SO}} % 特殊直交群. \SO(n) || 直す: SO
+\newcommand{\SU}{\mathrm{SU}} % 特殊ユニタリ群. \SU(n) || 直す: SU
+\newcommand{\Spin}{\mathrm{Spin}} % スピン群. \Spin(n)
+%- \GL_n(\R) % 群の大きさは添字に書く. \SL_n も同じ || 直す: \mathrm{GL}(n, ; \mathrm{SL}(n, ; \mathrm{GL}(2, ; \mathrm{SL}(2,
+%- U(n) % ユニタリ群, 直交群 O(n) は斜体
+\DeclareMathOperator{\Lie}{Lie} % Lie 群の Lie 環. \Lie(G)
+\DeclareMathOperator{\Ad}{Ad} % 群の随伴表現
+\DeclareMathOperator{\ad}{ad} % Lie 環の随伴表現
+%- U(\mathfrak{g}) % 包絡代数
+
+% ---------------------------------------------------------------- ルート系と表現論
+%- \mathfrak{h} % 複素半単純 Lie 環の Cartan 部分代数. \mathfrak{t} はコンパクト群の極大トーラス T の Lie 環
+%- \Phi % ルートの集合. ルート空間は \mathfrak{g}_\alpha
+%- \Phi^+ % 正ルートの集合 || 避ける: R^+ ; R_+ ; \Phi_+ ; \Delta^+ ; \Delta_+ ; \Sigma_+
+%- S % 単純ルートの集合. S=\{\alpha_1,\dots,\alpha_l\}\subset\Phi^+. B は Borel 部分群に使う
+%- \alpha^\vee % 余ルート || 避ける: H_\alpha ; h_\alpha ; \check\alpha
+%- s_\alpha % ルート \alpha に関する鏡映 || 避ける: \sigma_\alpha ; r_\alpha
+%- W % Weyl 群. 長さは \ell(w), 最長元は w_0. 符号を (-1)^{|w|} と書く文書では, 長さも |w| と書く || 避ける: l(w)
+%- \sgn(w) % Weyl 群の元の符号. (-1)^{|w|} と書いてもよい || 避ける: \varepsilon(w) ; \epsilon(w) ; \det(w)
+%- Q % ルート格子
+%- \Lambda % Lie 環の整ウェイトの格子. 支配的なものは \Lambda^+
+%- X^*(T) % トーラス T の指標の群. 支配的なものは X^*(T)^+
+%- \varpi_i % 基本ウェイト
+%- \rho % 正ルートの和の半分
+%- w\cdot\lambda % ずらした作用 w(\lambda+\rho)-\rho || 避ける: w*\lambda ; w\ast\lambda ; w\bullet\lambda
+%- V(\lambda) % 最高ウェイト \lambda の有限次元既約表現 || 避ける: V^\lambda
+%- L(\lambda) % Verma 加群の唯一の単純商 (\lambda は支配的とは限らない). \lambda\in\Lambda^+ なら V(\lambda) と一致する
+%- M(\lambda) % Verma 加群
+%- \chi_\lambda % V(\lambda) の指標
+%- \mathcal{L}(\lambda) % G/B 上の直線束. 符号の約束を定義に書く || 避ける: \mathcal{L}_\lambda
+%- \kappa % Killing 形式. \kappa(X,Y). 一般の不変内積には \langle X,Y\rangle を使う || 避ける: B(X,Y)
+\DeclareMathOperator{\Ind}{Ind} % 誘導表現. \Ind_H^G W
+
+% ---------------------------------------------------------------- 字体の略記
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\fl}{\mathfrak{l}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\fz}{\mathfrak{z}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\su}{\mathfrak{su}}
+
+\endinput
